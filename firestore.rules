@@ -1,0 +1,137 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helper functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isUser(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function getUserData() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+
+    function isAdmin() {
+      return isAuthenticated() && (
+        getUserData().role == 'admin' ||
+        (request.auth.token.keys().hasAny(['admin']) && request.auth.token.admin == true)
+      );
+    }
+
+    function isTransporter() {
+      return isAuthenticated() && getUserData().role == 'transporter';
+    }
+
+    function isCustomer() {
+      return isAuthenticated() && getUserData().role == 'customer';
+    }
+
+    // 1. Users Collection
+    // - Any authenticated user can read public/assigned user docs
+    // - Only owner or admin can update, but cannot elevate own role to admin
+    match /users/{userId} {
+      allow read: if isAuthenticated();
+      allow create: if isAuthenticated() && request.auth.uid == userId
+                    && request.resource.data.role in ['customer', 'transporter']
+                    && request.resource.data.keys().hasAll(['email', 'name', 'role', 'district', 'state']);
+      allow update: if (isUser(userId) && request.resource.data.role == resource.data.role) || isAdmin();
+      allow delete: if isAdmin();
+    }
+
+    // 2. Customer Profiles
+    match /customerProfiles/{profileId} {
+      allow read: if isAuthenticated();
+      allow create, update: if isUser(profileId) || isAdmin();
+      allow delete: if isUser(profileId) || isAdmin();
+    }
+
+    // 3. Transporter Profiles
+    match /transporterProfiles/{profileId} {
+      allow read: if isAuthenticated();
+      allow create, update: if isUser(profileId) || isAdmin();
+      allow delete: if isAdmin();
+    }
+
+    // 4. Vehicles
+    match /vehicles/{vehicleId} {
+      allow read: if isAuthenticated();
+      allow create: if isAuthenticated() && (request.resource.data.transporterId == request.auth.uid || isAdmin());
+      allow update: if isAuthenticated() && (resource.data.transporterId == request.auth.uid || isAdmin());
+      allow delete: if isAuthenticated() && (resource.data.transporterId == request.auth.uid || isAdmin());
+    }
+
+    // 5. Delivery Requests
+    // Valid Status Pipeline:
+    // REQUESTED -> ACCEPTED -> PICKUP_PENDING -> PICKED_UP -> IN_TRANSIT -> DELIVERED
+    // Special states: CANCELLED, REJECTED
+    match /deliveryRequests/{requestId} {
+      allow read: if isAuthenticated() && (
+        resource.data.customerId == request.auth.uid ||
+        resource.data.transporterId == request.auth.uid ||
+        (isTransporter() && resource.data.status == 'REQUESTED') ||
+        isAdmin()
+      );
+      
+      allow create: if isAuthenticated() && request.resource.data.customerId == request.auth.uid
+                    && request.resource.data.status == 'REQUESTED'
+                    && request.resource.data.keys().hasAll([
+                      'customerId', 'pickupLocation', 'deliveryLocation', 
+                      'packageDetails', 'estimatedPrice', 'status', 'createdAt'
+                    ]);
+
+      allow update: if isAuthenticated() && (
+        // Admin full update
+        isAdmin() ||
+        // Customer can cancel if still requested or accepted
+        (resource.data.customerId == request.auth.uid && request.resource.data.status in ['CANCELLED', resource.data.status]) ||
+        // Transporter can accept open request or update status if assigned
+        (isTransporter() && (
+          (resource.data.status == 'REQUESTED' && request.resource.data.transporterId == request.auth.uid && request.resource.data.status in ['ACCEPTED', 'REJECTED']) ||
+          (resource.data.transporterId == request.auth.uid && request.resource.data.status in [
+            'PICKUP_PENDING', 'PICKED_UP', 'IN_TRANSIT', 'DELIVERED', 'REJECTED'
+          ])
+        ))
+      );
+
+      allow delete: if isAdmin();
+    }
+
+    // 6. Delivery Status History
+    match /deliveryStatusHistory/{historyId} {
+      allow read: if isAuthenticated();
+      allow create: if isAuthenticated() && (
+        request.resource.data.updatedBy == request.auth.uid || isAdmin()
+      );
+      allow update, delete: if isAdmin();
+    }
+
+    // 7. Live Locations & Tracking
+    match /locations/{locationId} {
+      allow read: if isAuthenticated();
+      allow create, update: if isAuthenticated() && (
+        request.resource.data.transporterId == request.auth.uid || isAdmin()
+      );
+      allow delete: if isAdmin();
+    }
+
+    // 8. Ratings & Reviews
+    match /ratings/{ratingId} {
+      allow read: if isAuthenticated();
+      allow create: if isAuthenticated() && request.resource.data.customerId == request.auth.uid;
+      allow update, delete: if isAdmin();
+    }
+
+    // 9. Notifications
+    match /notifications/{notificationId} {
+      allow read: if isAuthenticated() && resource.data.recipientId == request.auth.uid;
+      allow create: if isAuthenticated();
+      allow update: if isAuthenticated() && resource.data.recipientId == request.auth.uid;
+      allow delete: if isAuthenticated() && resource.data.recipientId == request.auth.uid;
+    }
+  }
+}

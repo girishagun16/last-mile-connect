@@ -1,0 +1,10 @@
+{
+  "name": " Last Mile Connect",
+  "description": "Logistics platform connecting rural entrepreneurs and small businesses with local transporters for last-mile pickup and delivery in remote Maharashtra.",
+  "requestFramePermissions": [
+    "geolocation"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

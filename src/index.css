@@ -1,0 +1,451 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ==========================================================================
+   POWDER BLUE + CREAM DESIGN SYSTEM (CSS VARIABLES)
+   Exact Palette:
+   - Main Background:       #FAFCFC
+   - Secondary Background:  #EFF6F6
+   - Light Powder Blue:     #DDECEF
+   - Soft Blue Accent:      #BBD5D9
+   - Primary Accent:        #779DA5
+   - Dark Text / Headings:  #315B63
+   - Card Background:       #FFFFFF
+   - Section Background:    #F5F9F8
+   - Primary Buttons:       #779DA5
+   - Button Hover:          #5F8790
+   - Borders:               #DCE9E9
+   - Footer Background:     #315B63
+   - Footer Text:           #FFFFFF
+   ========================================================================== */
+
+:root {
+  /* Core Palette Tokens */
+  --bg-primary: #FAFCFC;        /* Main Background */
+  --bg-secondary: #EFF6F6;      /* Secondary Background */
+  --light-powder-blue: #DDECEF; /* Light Powder Blue */
+  --accent-primary: #BBD5D9;    /* Soft Blue Accent */
+  --accent-secondary: #779DA5;  /* Primary Accent */
+  --text-dark: #315B63;         /* Dark Text / Headings */
+  --text-muted: #527A82;        /* Calming Muted Slate-Teal */
+  --card-bg: #FFFFFF;           /* Card Background */
+  --card-bg-soft: #F5F9F8;      /* Section Background */
+  --btn-bg: #779DA5;            /* Primary Buttons */
+  --btn-hover: #5F8790;         /* Button Hover */
+  --btn-text: #FFFFFF;          /* White Button Text */
+  --border-color: #DCE9E9;      /* Borders */
+  --footer-bg: #315B63;         /* Footer Background */
+  --footer-text: #FFFFFF;       /* Footer Text */
+
+  /* Semantic Aliases */
+  --bg: var(--bg-primary);
+  --surface: var(--card-bg);
+  --surface-2: var(--card-bg-soft);
+  --surface-3: var(--light-powder-blue);
+  --text: var(--text-dark);
+  --border: var(--border-color);
+  --primary: var(--btn-bg);
+  --primary-hover: var(--btn-hover);
+  --primary-soft: var(--light-powder-blue);
+  --primary-contrast: var(--btn-text);
+  --accent: var(--accent-primary);
+  --secondary: var(--accent-secondary);
+
+  /* Status Tokens Harmonized to Powder Blue & Cream */
+  --success: #3E7B67;
+  --success-soft: #E6F3EE;
+  --warning: #A6753B;
+  --warning-soft: #FAF1E4;
+  --danger: #B34D52;
+  --danger-soft: #FBE9EA;
+  --info: #5F8790;
+  --info-soft: #DDECEF;
+
+  /* Soft Ambient Shadows */
+  --shadow-warm-sm: 0 2px 10px rgba(49, 91, 99, 0.06);
+  --shadow-warm: 0 8px 24px -4px rgba(49, 91, 99, 0.10);
+  --shadow-warm-lg: 0 18px 42px -6px rgba(49, 91, 99, 0.15);
+
+  /* Subtle Powder Blue & Cream Gradients */
+  --gradient-page: linear-gradient(180deg, #FAFCFC 0%, #EFF6F6 100%);
+  --gradient-header: linear-gradient(135deg, #FFFFFF 0%, #FAFCFC 55%, #EFF6F6 100%);
+  --gradient-hero: linear-gradient(135deg, #FFFFFF 0%, #FAFCFC 42%, #EFF6F6 78%, #DDECEF 100%);
+  --gradient-brand: linear-gradient(135deg, #779DA5 0%, #5F8790 100%);
+  --gradient-modal-header: linear-gradient(135deg, #315B63 0%, #5F8790 55%, #779DA5 100%);
+  --gradient-banner-soft: linear-gradient(135deg, #FAFCFC 0%, #EFF6F6 55%, #DDECEF 100%);
+
+  /* Backward-compatible aliases */
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-hover: var(--surface-3);
+  --color-surface-raised: var(--surface-2);
+  --color-text: var(--text);
+  --color-text-muted: var(--text-muted);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-light: var(--primary-soft);
+  --color-primary-content: var(--primary-contrast);
+  --color-accent: var(--accent);
+  --color-secondary: var(--secondary);
+  --color-ring: var(--primary);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-error: var(--danger);
+}
+
+.dark, html.dark {
+  /* Deep Calm Powder Teal Dark Mode */
+  --bg-primary: #142529;
+  --bg-secondary: #1E373D;
+  --light-powder-blue: #25434A;
+  --accent-primary: #BBD5D9;
+  --accent-secondary: #779DA5;
+  --text-dark: #FAFCFC;
+  --text-muted: #BBD5D9;
+  --card-bg: #1A3035;
+  --card-bg-soft: #203A40;
+  --btn-bg: #779DA5;
+  --btn-hover: #5F8790;
+  --btn-text: #FFFFFF;
+  --border-color: #2E525A;
+  --footer-bg: #0F1E22;
+  --footer-text: #FFFFFF;
+
+  --bg: var(--bg-primary);
+  --surface: var(--card-bg);
+  --surface-2: var(--card-bg-soft);
+  --surface-3: var(--light-powder-blue);
+  --text: var(--text-dark);
+  --border: var(--border-color);
+  --primary: var(--accent-secondary);
+  --primary-hover: var(--btn-hover);
+  --primary-soft: #244148;
+  --primary-contrast: #FFFFFF;
+  --accent: var(--accent-primary);
+  --secondary: var(--accent-secondary);
+
+  --success: #6FC4A6;
+  --success-soft: rgba(111, 196, 166, 0.16);
+  --warning: #E2B374;
+  --warning-soft: rgba(226, 179, 116, 0.16);
+  --danger: #E3868B;
+  --danger-soft: rgba(227, 134, 139, 0.16);
+  --info: #BBD5D9;
+  --info-soft: rgba(187, 213, 217, 0.16);
+
+  --shadow-warm-sm: 0 2px 10px rgba(0, 0, 0, 0.35);
+  --shadow-warm: 0 8px 24px -4px rgba(0, 0, 0, 0.45);
+  --shadow-warm-lg: 0 18px 42px -6px rgba(0, 0, 0, 0.6);
+
+  --gradient-page: linear-gradient(180deg, #142529 0%, #192E33 100%);
+  --gradient-header: linear-gradient(135deg, #182C31 0%, #1E373D 60%, #244249 100%);
+  --gradient-hero: linear-gradient(135deg, #1A3035 0%, #223E45 55%, #2B4E56 100%);
+  --gradient-brand: linear-gradient(135deg, #779DA5 0%, #5F8790 100%);
+  --gradient-modal-header: linear-gradient(135deg, #1F393F 0%, #315B63 55%, #5F8790 100%);
+  --gradient-banner-soft: linear-gradient(135deg, #1A3035 0%, #223D43 55%, #294950 100%);
+}
+
+/* ==========================================================================
+   GLOBAL BASE, SELECTION, SCROLLBAR & TRANSITIONS
+   ========================================================================== */
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-primary);
+    color: var(--text-dark);
+    transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    background-image: var(--gradient-page);
+    color: var(--text-dark);
+    min-height: 100vh;
+    font-family: inherit;
+    transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
+  }
+
+  ::selection {
+    background-color: var(--accent-primary);
+    color: #315B63;
+  }
+
+  /* Custom Powder Blue Scrollbars */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--bg-secondary);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--accent-primary);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--btn-bg);
+  }
+
+  ::placeholder {
+    color: var(--text-muted) !important;
+    opacity: 0.72;
+  }
+
+  input:not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea {
+    background-color: var(--card-bg) !important;
+    border-color: var(--border-color) !important;
+    color: var(--text-dark) !important;
+    transition: border-color 200ms ease, box-shadow 200ms ease, background-color 200ms ease;
+  }
+
+  input:not([type="checkbox"]):not([type="radio"]):focus,
+  select:focus,
+  textarea:focus {
+    border-color: var(--btn-bg) !important;
+    outline: none !important;
+    box-shadow: 0 0 0 3px rgba(187, 213, 217, 0.45) !important;
+  }
+}
+
+/* ==========================================================================
+   SEMANTIC POWDER BLUE + CREAM UTILITIES
+   ========================================================================== */
+
+.bg-warm-bg { background-color: var(--bg-primary) !important; }
+.bg-warm-surface { background-color: var(--card-bg) !important; }
+.bg-warm-surface-2 { background-color: var(--card-bg-soft) !important; }
+.bg-warm-surface-3 { background-color: var(--light-powder-blue) !important; }
+.bg-warm-primary { background-color: var(--btn-bg) !important; color: var(--btn-text) !important; }
+.bg-warm-primary-soft { background-color: var(--primary-soft) !important; color: var(--text-dark) !important; }
+.bg-warm-accent-soft { background-color: rgba(187, 213, 217, 0.35) !important; color: var(--text-dark) !important; }
+.bg-warm-success-soft { background-color: var(--success-soft) !important; color: var(--success) !important; }
+
+.text-warm { color: var(--text-dark) !important; }
+.text-warm-muted { color: var(--text-muted) !important; }
+.text-warm-primary { color: var(--btn-bg) !important; }
+.text-warm-accent { color: var(--btn-hover) !important; }
+.text-warm-success { color: var(--success) !important; }
+.text-warm-danger { color: var(--danger) !important; }
+.text-warm-warning { color: var(--warning) !important; }
+
+.border-warm { border-color: var(--border-color) !important; }
+.border-warm-primary { border-color: var(--btn-bg) !important; }
+
+.shadow-warm { box-shadow: var(--shadow-warm) !important; }
+.shadow-warm-lg { box-shadow: var(--shadow-warm-lg) !important; }
+.shadow-warm-sm { box-shadow: var(--shadow-warm-sm) !important; }
+
+.bg-gradient-warm-header { background: var(--gradient-header) !important; }
+.bg-gradient-warm-hero { background: var(--gradient-hero) !important; }
+.bg-gradient-warm-brand { background: var(--gradient-brand) !important; }
+.bg-gradient-modal-rose { background: var(--gradient-modal-header) !important; color: #FFFFFF !important; }
+.bg-gradient-banner-peach { background: var(--gradient-banner-soft) !important; color: var(--text-dark) !important; }
+
+/* Primary & Secondary Button Classes */
+.btn-terracotta,
+.btn-primary-warm,
+.btn-brand-primary {
+  background-color: var(--btn-bg) !important;
+  background-image: linear-gradient(135deg, #779DA5 0%, #5F8790 100%) !important;
+  color: var(--btn-text) !important;
+  border: 1px solid var(--btn-bg) !important;
+  font-weight: 700;
+  box-shadow: var(--shadow-warm-sm) !important;
+  transition: all 200ms ease;
+}
+
+.btn-terracotta:hover,
+.btn-primary-warm:hover,
+.btn-brand-primary:hover {
+  background-color: var(--btn-hover) !important;
+  background-image: linear-gradient(135deg, #5F8790 0%, #4E737B 100%) !important;
+  border-color: var(--btn-hover) !important;
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-warm) !important;
+}
+
+.btn-terracotta:active,
+.btn-primary-warm:active,
+.btn-brand-primary:active {
+  transform: translateY(0);
+}
+
+.btn-terracotta:disabled,
+.btn-primary-warm:disabled,
+.btn-brand-primary:disabled {
+  opacity: 0.52;
+  cursor: not-allowed;
+  transform: none;
+  pointer-events: none;
+}
+
+.btn-terracotta-outline {
+  background-color: var(--card-bg) !important;
+  color: var(--text-dark) !important;
+  border: 1.5px solid var(--accent-primary) !important;
+  font-weight: 600;
+  transition: all 200ms ease;
+}
+
+.btn-terracotta-outline:hover {
+  background-color: var(--light-powder-blue) !important;
+  border-color: var(--btn-hover) !important;
+  color: var(--text-dark) !important;
+}
+
+/* Status Badges */
+.badge-in-transit,
+.badge-transit {
+  background-color: var(--warning-soft) !important;
+  color: var(--warning) !important;
+  border: 1px solid rgba(166, 117, 59, 0.30) !important;
+}
+.badge-delivered,
+.badge-completed {
+  background-color: var(--success-soft) !important;
+  color: var(--success) !important;
+  border: 1px solid rgba(62, 123, 103, 0.30) !important;
+}
+.badge-pending,
+.badge-requested {
+  background-color: var(--light-powder-blue) !important;
+  color: var(--text-dark) !important;
+  border: 1px solid var(--border-color) !important;
+}
+.badge-cancelled,
+.badge-danger,
+.badge-sos {
+  background-color: var(--danger-soft) !important;
+  color: var(--danger) !important;
+  border: 1px solid rgba(179, 77, 82, 0.30) !important;
+}
+
+.chip-pickup {
+  background-color: #EFF6F6 !important;
+  color: #315B63 !important;
+  border: 1px solid var(--border-color) !important;
+}
+.chip-delivery {
+  background-color: #DDECEF !important;
+  color: #315B63 !important;
+  border: 1px solid var(--accent-primary) !important;
+}
+
+/* ==========================================================================
+   GLOBAL REMAPPING: CONSISTENT POWDER BLUE & CREAM SURFACE HARMONY
+   ========================================================================== */
+
+.bg-white {
+  background-color: var(--card-bg) !important;
+}
+
+.bg-slate-50, .bg-gray-50, .bg-zinc-50, .bg-neutral-50 {
+  background-color: var(--card-bg-soft) !important;
+}
+
+.bg-slate-100, .bg-gray-100, .bg-zinc-100, .bg-neutral-100 {
+  background-color: var(--bg-secondary) !important;
+}
+
+.bg-slate-200, .bg-gray-200, .bg-zinc-200, .bg-neutral-200 {
+  background-color: var(--light-powder-blue) !important;
+}
+
+.bg-slate-300, .bg-gray-300, .bg-zinc-300, .bg-neutral-300 {
+  background-color: var(--accent-primary) !important;
+}
+
+.bg-slate-700, .bg-gray-700, .bg-zinc-700, .bg-slate-800, .bg-gray-800, .bg-zinc-800, .bg-slate-850 {
+  background-color: var(--card-bg-soft) !important;
+}
+
+.bg-slate-900, .bg-gray-900, .bg-zinc-900 {
+  background-color: var(--card-bg) !important;
+}
+
+.bg-slate-950, .bg-gray-950, .bg-zinc-950 {
+  background-color: var(--bg-primary) !important;
+}
+
+/* Text remapping */
+.text-slate-900, .text-gray-900, .text-zinc-900,
+.text-slate-800, .text-gray-800, .text-zinc-800 {
+  color: var(--text-dark) !important;
+}
+
+.text-slate-700, .text-gray-700,
+.text-slate-600, .text-gray-600,
+.text-slate-500, .text-gray-500,
+.text-slate-400, .text-gray-400 {
+  color: var(--text-muted) !important;
+}
+
+.dark .text-slate-100, .dark .text-slate-200, .dark .text-slate-300,
+.dark .text-gray-100, .dark .text-gray-200, .dark .text-gray-300 {
+  color: var(--text-dark) !important;
+}
+
+/* Border remapping */
+.border-slate-100, .border-slate-200, .border-slate-300,
+.border-slate-700, .border-slate-800, .border-slate-900,
+.border-gray-100, .border-gray-200, .border-gray-300,
+.border-gray-700, .border-gray-800 {
+  border-color: var(--border-color) !important;
+}
+
+/* Legacy Accent & Action Colors -> Powder Blue + Cream */
+.bg-emerald-600, .bg-emerald-500, .bg-teal-600, .bg-teal-700,
+.bg-indigo-600, .bg-indigo-700, .bg-blue-600, .bg-blue-700 {
+  background-color: var(--btn-bg) !important;
+  color: #FFFFFF !important;
+}
+
+.hover\:bg-emerald-700:hover, .hover\:bg-emerald-600:hover, .hover\:bg-emerald-500:hover,
+.hover\:bg-teal-700:hover, .hover\:bg-indigo-700:hover, .hover\:bg-blue-700:hover {
+  background-color: var(--btn-hover) !important;
+}
+
+.bg-emerald-50, .bg-teal-50, .bg-indigo-50, .bg-blue-50, .bg-cyan-50 {
+  background-color: var(--card-bg-soft) !important;
+}
+
+.bg-emerald-100, .bg-teal-100, .bg-indigo-100, .bg-blue-100, .bg-cyan-100 {
+  background-color: var(--light-powder-blue) !important;
+}
+
+.text-emerald-600, .text-emerald-700, .text-emerald-800, .text-emerald-900,
+.text-teal-600, .text-teal-700, .text-teal-800,
+.text-indigo-600, .text-indigo-700, .text-indigo-800, .text-indigo-900,
+.text-blue-600, .text-blue-700, .text-blue-800,
+.text-cyan-600, .text-cyan-700 {
+  color: var(--text-dark) !important;
+}
+
+.text-emerald-400, .text-emerald-500, .text-teal-400, .text-indigo-400, .text-blue-400 {
+  color: var(--btn-bg) !important;
+}
+
+.border-emerald-200, .border-emerald-300, .border-emerald-400, .border-emerald-500, .border-emerald-600,
+.border-teal-200, .border-teal-300, .border-indigo-200, .border-indigo-300, .border-indigo-600,
+.border-blue-200, .border-blue-300, .border-cyan-400 {
+  border-color: var(--border-color) !important;
+}
+
+/* Legacy Theme variable classes */
+.bg-theme-bg { background-color: var(--bg-primary) !important; }
+.bg-theme-surface { background-color: var(--card-bg) !important; }
+.bg-theme-surface-raised { background-color: var(--card-bg-soft) !important; }
+.text-theme { color: var(--text-dark) !important; }
+.text-theme-muted { color: var(--text-muted) !important; }
+.text-theme-primary { color: var(--btn-bg) !important; }
+.text-theme-accent { color: var(--btn-hover) !important; }
+.border-theme { border-color: var(--border-color) !important; }
+.bg-gradient-header { background: var(--gradient-header) !important; }
+.bg-gradient-hero { background: var(--gradient-hero) !important; }
+.bg-gradient-brand { background: var(--gradient-brand) !important; }
+.shadow-brand { box-shadow: var(--shadow-warm) !important; }
